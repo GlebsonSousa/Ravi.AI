@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi.ai | A inteligência financeira que trabalha para você</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ------------------- */
+        /* 1. CONFIGURAÇÕES GERAIS E PALETA DE CORES
+        /* ------------------- */
+        :root {
+            --cor-primaria: #4F46E5;
+            --cor-secundaria: #10B981;
+            --cor-fundo: #F9FAFB;
+            --cor-branco: #FFFFFF;
+            --cor-texto: #1F2937;
+            --cor-texto-claro: #6B7280;
+            --cor-borda: #E5E7EB;
+            --sombra-padrao: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --fonte-principal: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        h2.titulo-secao {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        p.subtitulo-secao {
+            font-size: 1.125rem;
+            text-align: center;
+            color: var(--cor-texto-claro);
+            max-width: 700px;
+            margin: 0 auto 64px auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 16px 36px;
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: background-color 0.2s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #4338CA;
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .animar-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animar-scroll.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ------------------- */
+        /* 2. CABEÇALHO (HEADER)
+        /* ------------------- */
+        .cabecalho {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; background-color: transparent;
+            transition: background-color 0.3s, box-shadow 0.3s, padding 0.3s;
+        }
+
+        .cabecalho.rolagem {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--sombra-padrao);
+            padding: 15px 0;
+        }
+
+        .cabecalho .container {
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem; font-weight: 800; text-decoration: none; color: var(--cor-texto);
+        }
+        
+        .navegacao-principal ul {
+            display: flex; list-style: none; gap: 48px;
+        }
+
+        .navegacao-principal a {
+            text-decoration: none; color: var(--cor-texto-claro); font-weight: 500;
+            transition: color 0.2s; padding-bottom: 5px; border-bottom: 2px solid transparent;
+        }
+
+        .navegacao-principal a:hover {
+            color: var(--cor-primaria); border-bottom-color: var(--cor-primaria);
+        }
+        
+        .menu-mobile-icon { display: none; cursor: pointer; }
+
+        /* ------------------- */
+        /* 3. SEÇÃO HERO
+        /* ------------------- */
+        .secao-hero {
+            padding-top: 180px; padding-bottom: 120px; text-align: center;
+        }
+        
+        .hero-conteudo h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem); margin-bottom: 24px;
+            max-width: 900px; margin-left: auto; margin-right: auto;
+        }
+        
+        .hero-conteudo .destaque { color: var(--cor-primaria); }
+
+        .hero-conteudo p {
+            font-size: 1.25rem; color: var(--cor-texto-claro);
+            max-width: 600px; margin: 0 auto 40px auto;
+        }
+        
+        .dashboard-mockup {
+            width: 100%; max-width: 900px; border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--cor-borda); margin-top: 60px;
+        }
+        
+        /* ------------------- */
+        /* 4. NOVA SEÇÃO "COMO É FÁCIL USAR"
+        /* ------------------- */
+        .como-facil-container {
+            display: flex;
+            align-items: center;
+            gap: 64px;
+        }
+        .como-facil-texto { flex: 1; }
+        .como-facil-texto h3 { font-size: 1.5rem; margin-bottom: 16px; }
+        .como-facil-texto p { color: var(--cor-texto-claro); margin-bottom: 24px; }
+        .como-facil-visual { flex: 1; display: flex; justify-content: center; }
+
+        .celular-mockup {
+            width: 320px; height: 640px; background-color: #111827;
+            border-radius: 40px; padding: 14px; box-shadow: var(--sombra-padrao);
+        }
+        .celular-tela {
+            width: 100%; height: 100%; background-color: #E5E7EB;
+            border-radius: 26px; padding: 20px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .msg {
+            padding: 8px 12px; border-radius: 16px; max-width: 80%;
+            font-size: 0.9rem; line-height: 1.5;
+        }
+        .msg.user { background-color: #DCF8C6; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .msg.bot { background-color: var(--cor-branco); align-self: flex-start; border-bottom-left-radius: 4px; }
+
+        /* ------------------- */
+        /* 5. SEÇÃO FUNCIONALIDADES
+        /* ------------------- */
+        #funcionalidades { background-color: var(--cor-branco); }
+        .funcionalidades-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+        }
+        .funcionalidade-card {
+            background-color: var(--cor-fundo); padding: 32px;
+            border-radius: 12px; border: 1px solid var(--cor-borda);
+        }
+        .funcionalidade-icone {
+            width: 50px; height: 50px; border-radius: 8px; background-color: #E0E7FF;
+            color: var(--cor-primaria); display: flex; align-items: center;
+            justify-content: center; margin-bottom: 24px;
+        }
+        .funcionalidade-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+        .funcionalidade-card p { color: var(--cor-texto-claro); line-height: 1.6; }
+
+        /* ------------------- */
+        /* 6. NOVA SEÇÃO "PERFEITO PARA VOCÊ"
+        /* ------------------- */
+        .personas-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+        }
+        .persona-card { text-align: center; padding: 24px; }
+        .persona-card h3 { font-size: 1.3rem; margin: 16px 0 8px 0; }
+        .persona-card p { color: var(--cor-texto-claro); }
+
+        /* ------------------- */
+        /* 7. SEÇÃO SIMULADOR
+        /* ------------------- */
+        .simulador-container {
+            width: 100%; max-width: 700px; margin: 0 auto;
+            background-color: #E5E7EB; border-radius: 12px; padding: 24px;
+            box-shadow: var(--sombra-padrao); display: flex; flex-direction: column; height: 600px;
+        }
+        .simulador-mensagens { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .mensagem { max-width: 75%; padding: 12px 16px; border-radius: 18px; font-size: 0.95rem; line-height: 1.5; }
+        .mensagem.usuario { background-color: #DCF8C6; align-self: flex-end; }
+        .mensagem.ia { background-color: var(--cor-branco); align-self: flex-start; }
+        .simulador-input-area { display: flex; gap: 12px; margin-top: 24px; }
+        #simulador-input { flex-grow: 1; height: 50px; border: 1px solid var(--cor-borda); border-radius: 25px; padding: 0 20px; font-family: var(--fonte-principal); font-size: 1rem; }
+        #simulador-enviar { width: 50px; height: 50px; border-radius: 50%; border: none; background-color: var(--cor-secundaria); color: var(--cor-branco); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        /* ------------------- */
+        /* 8. SEÇÃO DEPOIMENTOS
+        /* ------------------- */
+        #depoimentos { background-color: var(--cor-branco); }
+        .depoimentos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .depoimento-card { background-color: var(--cor-fundo); padding: 32px; border-radius: 12px; border: 1px solid var(--cor-borda); }
+        .depoimento-texto { font-style: italic; color: var(--cor-texto-claro); margin-bottom: 24px; flex-grow: 1; font-size: 1.05rem; }
+        .depoimento-autor { display: flex; align-items: center; gap: 16px; margin-top: auto; }
+        .depoimento-autor img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+
+        /* ------------------- */
+        /* 9. NOVA SEÇÃO SEGURANÇA
+        /* ------------------- */
+        .seguranca-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+        .seguranca-item h3 { font-size: 1.3rem; margin: 16px 0 8px 0; }
+        .seguranca-item p { color: var(--cor-texto-claro); }
+
+        /* ------------------- */
+        /* 10. SEÇÃO PREÇO
+        /* ------------------- */
+        #preco { background-color: var(--cor-branco); }
+        .preco-card { max-width: 500px; margin: 0 auto; background-color: var(--cor-fundo); padding: 48px; border-radius: 20px; border: 2px solid var(--cor-primaria); text-align: center; }
+        .valor { font-size: 4rem; font-weight: 700; margin: 24px 0; color: var(--cor-primaria); }
+        .lista-beneficios { list-style: none; margin: 32px 0; text-align: left; display: inline-block; }
+        .lista-beneficios li { margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        
+        /* ------------------- */
+        /* 11. SEÇÃO FAQ
+        /* ------------------- */
+        .faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .faq-item { background: var(--cor-branco); border-radius: 8px; border: 1px solid var(--cor-borda); overflow: hidden; }
+        .faq-pergunta { display: flex; justify-content: space-between; align-items: center; padding: 20px; cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+        .faq-pergunta::after { content: '+'; font-size: 1.5rem; color: var(--cor-primaria); transition: transform 0.3s ease; }
+        .faq-item.ativo .faq-pergunta::after { transform: rotate(45deg); }
+        .faq-resposta { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--cor-texto-claro); }
+        .faq-resposta div { padding: 0 20px 20px 20px; }
+
+        /* ------------------- */
+        /* 12. RODAPÉ (FOOTER)
+        /* ------------------- */
+        .rodape { background-color: var(--cor-texto); color: #A0AEC0; padding: 80px 0 40px 0; }
+        .rodape-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #4A5568; }
+        .rodape-logo-col h3 { font-size: 1.75rem; color: var(--cor-branco); margin-bottom: 16px; }
+        .rodape-social a { display: inline-block; margin-right: 16px; color: #A0AEC0; transition: color 0.2s; }
+        .rodape-col h4 { color: var(--cor-branco); font-weight: 600; margin-bottom: 20px; }
+        .rodape-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .rodape-col a { text-decoration: none; color: #A0AEC0; transition: color 0.2s; }
+        .rodape-copyright { text-align: center; padding-top: 40px; font-size: 0.9rem; }
+        
+        /* ------------------- */
+        /* 13. MEDIA QUERIES (RESPONSIVIDADE)
+        /* ------------------- */
+        @media (max-width: 1024px) {
+            .navegacao-principal { display: none; }
+            .menu-mobile-icon { display: block; }
+            .funcionalidades-grid, .depoimentos-grid, .personas-grid, .seguranca-container { grid-template-columns: 1fr 1fr; }
+            .rodape-grid { grid-template-columns: 2fr 1fr 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+            .como-facil-container { flex-direction: column; }
+            .funcionalidades-grid, .depoimentos-grid, .personas-grid, .seguranca-container { grid-template-columns: 1fr; }
+            .rodape-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .rodape-logo-col { grid-column: 1 / -1; margin-bottom: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            h2.titulo-secao { font-size: 1.8rem; }
+            p.subtitulo-secao { font-size: 1rem; }
+            .rodape-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container">
+            <a href="#" class="logo">Ravi.ai</a>
+            <nav class="navegacao-principal">
+                <ul>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#para-quem">Para Quem</a></li>
+                    <li><a href="#simulador">Demonstração</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#seguranca">Segurança</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+             <a href="#preco" class="cta-button">Começar Agora</a>
+             <div class="menu-mobile-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+             </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="secao-hero" id="hero">
+            <div class="container">
+                <div class="hero-conteudo animar-scroll">
+                    <h1>A inteligência financeira que <span class="destaque">trabalha para você.</span></h1>
+                    <p>Controle seus gastos, planeje seu futuro e atinja seus objetivos com conversas simples no WhatsApp. Sem estresse, sem planilhas.</p>
+                    <a href="#preco" class="cta-button">Criar minha conta grátis</a>
+                </div>
+                <img src="https://lovable.app/static/media/screenshot.1542f741.png" alt="Dashboard do aplicativo Ravi.ai mostrando gráficos financeiros" class="dashboard-mockup animar-scroll">
+            </div>
+        </section>
+        
+        <section id="como-funciona">
+            <div class="container como-facil-container">
+                <div class="como-facil-texto animar-scroll">
+                    <h2 class="titulo-secao" style="text-align: left;">Tão fácil quanto mandar uma mensagem.</h2>
+                    <p class="subtitulo-secao" style="text-align: left; margin-left:0;">Veja como é simples registrar seus gastos e obter insights. Se você sabe usar o WhatsApp, você sabe usar o Ravi.ai.</p>
+                    <h3>1. Registre um gasto</h3>
+                    <p>Basta escrever em linguagem natural. A IA entende e organiza para você.</p>
+                    <h3>2. Peça um resumo</h3>
+                    <p>Pergunte "como foram meus gastos essa semana?" e receba um relatório instantâneo.</p>
+                    <h3>3. Crie uma meta</h3>
+                    <p>Envie "criar meta de 500 reais para viagem" e acompanhe seu progresso.</p>
+                </div>
+                <div class="como-facil-visual animar-scroll">
+                    <div class="celular-mockup">
+                        <div class="celular-tela">
+                            <div class="msg bot">Olá! O que vamos registrar hoje? 😊</div>
+                            <div class="msg user">gastei 45 reais no almoço com a equipe</div>
+                            <div class="msg bot">Anotado! 📝 Almoço (Trabalho): R$45,00.</div>
+                            <div class="msg user">quanto gastei com comida esse mes?</div>
+                            <div class="msg bot">Este mês você gastou R$ 387,50 em alimentação. O maior gasto foi em restaurantes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="funcionalidades">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Tudo que você precisa, com a simplicidade que você ama.</h2>
+                <div class="funcionalidades-grid">
+                    <div class="funcionalidade-card animar-scroll">
+                        <div class="funcionalidade-icone"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+                        <h3>Controle por WhatsApp</h3>
+                        <p>Apenas envie uma mensagem para registrar despesas, consultar saldos ou criar metas. Sem precisar de outro app.</p>
+                    </div>
+                    <div class="funcionalidade-card animar-scroll" style="transition-delay: 0.1s;">
+                        <div class="funcionalidade-icone"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20V16"/></svg></div>
+                        <h3>Relatórios Inteligentes</h3>
+                        <p>Receba relatórios semanais e mensais com gráficos que mostram exatamente para onde seu dinheiro está indo.</p>
+                    </div>
+                    <div class="funcionalidade-card animar-scroll" style="transition-delay: 0.2s;">
+                        <div class="funcionalidade-icone"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6l6-6"/><path d="M21.5 22v-6l-6 6"/><path d="M22 11.5A10 10 0 0 0 3.5 18"/><path d="M2 12.5a10 10 0 0 1 18.5-6"/></svg></div>
+                        <h3>Planejamento de Metas</h3>
+                        <p>Defina metas como "guardar R$500 para viajar" e o Ravi te ajuda a acompanhar seu progresso com dicas personalizadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="para-quem">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Perfeito para você</h2>
+                <p class="subtitulo-secao animar-scroll">Não importa como você trabalha ou vive, o Ravi.ai se adapta à sua rotina para simplificar sua vida financeira.</p>
+                <div class="personas-grid">
+                    <div class="persona-card animar-scroll">
+                        <img src="https://poupa.ai/images/freelancer.png" alt="Ícone de um freelancer" height="120">
+                        <h3>Autônomos e Freelancers</h3>
+                        <p>Controle os custos do seu negócio e separe as finanças pessoais das profissionais sem dor de cabeça.</p>
+                    </div>
+                    <div class="persona-card animar-scroll" style="transition-delay: 0.1s;">
+                        <img src="https://poupa.ai/images/casais.png" alt="Ícone de um casal" height="120">
+                        <h3>Casais e Famílias</h3>
+                        <p>Gerenciem os gastos da casa juntos, definam metas em comum e tenham uma visão clara do orçamento familiar.</p>
+                    </div>
+                    <div class="persona-card animar-scroll" style="transition-delay: 0.2s;">
+                         <img src="https://poupa.ai/images/estudantes.png" alt="Ícone de um estudante" height="120">
+                        <h3>Estudantes e Iniciantes</h3>
+                        <p>Comece a sua jornada financeira com o pé direito, aprendendo a controlar a mesada ou o primeiro salário.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulador">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Veja na prática. Sem compromisso.</h2>
+                <p class="subtitulo-secao animar-scroll">Converse com o nosso assistente simulado e sinta o poder da simplicidade.</p>
+                <div class="simulador-container animar-scroll">
+                    <div class="simulador-mensagens" id="area-mensagens">
+                        <div class="mensagem ia">Olá! Sou o Ravi. 😊 Me diga um gasto que você teve hoje para eu registrar.</div>
+                    </div>
+                    <form class="simulador-input-area" id="form-simulador">
+                        <input type="text" id="simulador-input" placeholder="Ex: Gastei R$25 na farmácia" autocomplete="off">
+                        <button type="submit" id="simulador-enviar" aria-label="Enviar mensagem">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="depoimentos">
+             <div class="container">
+                <h2 class="titulo-secao animar-scroll">Milhares de vidas financeiras transformadas.</h2>
+                <div class="depoimentos-grid">
+                    <div class="depoimento-card animar-scroll">
+                        <p class="depoimento-texto">"Eu odiava planilhas. Com o Ravi, eu só converso. Em 2 meses, já economizei o suficiente para uma viagem curta. Mudou minha vida!"</p>
+                        <div class="depoimento-autor">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1887&auto=format&fit=crop" alt="Foto de Juliana Martins">
+                            <div><strong>Juliana Martins</strong><br><span style="color:var(--cor-texto-claro)">Designer, 28 anos</span></div>
+                        </div>
+                    </div>
+                     <div class="depoimento-card animar-scroll" style="transition-delay: 0.1s;">
+                        <p class="depoimento-texto">"Finalmente sei para onde meu dinheiro vai sem ter que fazer esforço. A simplicidade é genial. Recomendo para todo mundo."</p>
+                        <div class="depoimento-autor">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop" alt="Foto de Lucas Ferreira">
+                            <div><strong>Lucas Ferreira</strong><br><span style="color:var(--cor-texto-claro)">Desenvolvedor, 31 anos</span></div>
+                        </div>
+                    </div>
+                    <div class="depoimento-card animar-scroll" style="transition-delay: 0.2s;">
+                        <p class="depoimento-texto">"Como freelancer, minha renda varia muito. O Ravi me ajuda a ter uma visão clara e a me planejar para os meses mais fracos. Indispensável!"</p>
+                        <div class="depoimento-autor">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" alt="Foto de Carla Souza">
+                            <div><strong>Carla Souza</strong><br><span style="color:var(--cor-texto-claro)">Fotógrafa, 26 anos</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="seguranca">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Sua segurança em primeiro lugar.</h2>
+                <p class="subtitulo-secao animar-scroll">Levamos sua privacidade a sério. Seus dados são protegidos com as tecnologias mais avançadas do mercado.</p>
+                <div class="seguranca-container">
+                    <div class="seguranca-item animar-scroll">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--cor-primaria)"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <h3>Criptografia de Ponta</h3>
+                        <p>Todas as suas conversas e dados financeiros são protegidos com criptografia de nível bancário.</p>
+                    </div>
+                    <div class="seguranca-item animar-scroll" style="transition-delay: 0.1s;">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--cor-primaria)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <h3>Privacidade por Padrão</h3>
+                        <p>Nunca compartilhamos seus dados com terceiros. Eles são usados unicamente para te fornecer insights.</p>
+                    </div>
+                    <div class="seguranca-item animar-scroll" style="transition-delay: 0.2s;">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--cor-primaria)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <h3>Conformidade LGPD</h3>
+                        <p>Seguimos rigorosamente a Lei Geral de Proteção de Dados, garantindo seu controle e direitos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="preco">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Um plano simples para uma vida tranquila.</h2>
+                <p class="subtitulo-secao animar-scroll">Acesso total e ilimitado por menos que um lanche. Cancele quando quiser, sem burocracia.</p>
+                <div class="preco-card animar-scroll">
+                    <h3>Plano Ravi.ai Completo</h3>
+                    <div class="valor">R$9,90 <span>/mês</span></div>
+                    <ul class="lista-beneficios">
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Registros ilimitados via WhatsApp</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Relatórios semanais e mensais</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Criação e acompanhamento de metas</li>
+                        <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cor-secundaria)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Suporte prioritário</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="width:100%">Começar meu teste de 7 dias</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <h2 class="titulo-secao animar-scroll">Perguntas Frequentes</h2>
+                <div class="faq-container animar-scroll">
+                    <div class="faq-item">
+                        <div class="faq-pergunta">Preciso instalar algum aplicativo?</div>
+                        <div class="faq-resposta"><div>Não! A beleza do Ravi.ai é que ele funciona inteiramente dentro do seu WhatsApp. Não há necessidade de baixar nenhum aplicativo extra, liberando espaço no seu celular e tornando o controle financeiro tão fácil quanto conversar com um amigo.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pergunta">Meus dados financeiros estão seguros?</div>
+                        <div class="faq-resposta"><div>Sim, a segurança dos seus dados é nossa prioridade máxima. Utilizamos criptografia de ponta-a-ponta e seguimos as melhores práticas de segurança do mercado. Seus dados são usados exclusivamente para gerar seus relatórios e insights, e nunca são compartilhados com terceiros.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pergunta">O que acontece depois dos 7 dias grátis?</div>
+                        <div class="faq-resposta"><div>Ao final do seu período de teste, você poderá escolher se deseja continuar com o plano pago. Nós te avisaremos antes do término. Caso opte por não continuar, sua conta será suspensa sem nenhuma cobrança.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-pergunta">Posso cancelar minha assinatura a qualquer momento?</div>
+                        <div class="faq-resposta"><div>Com certeza. Você tem total controle sobre sua assinatura. O cancelamento pode ser feito a qualquer momento, sem taxas ou burocracia. Nosso objetivo é que você fique pela facilidade e pelos resultados, não por obrigação contratual.</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-grid">
+                <div class="rodape-logo-col">
+                    <h3>Ravi.ai</h3>
+                    <p>Inteligência financeira ao seu alcance.</p>
+                    <div class="rodape-social">
+                        <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    </div>
+                </div>
+                <div class="rodape-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#para-quem">Para Quem</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#preco">Preço</a></li>
+                    </ul>
+                </div>
+                <div class="rodape-col">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="rodape-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Termos de Serviço</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-copyright">
+                &copy; 2024 Ravi.ai. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Função para animação de scroll
+            const iniciarAnimacaoScroll = () => {
+                const observador = new IntersectionObserver((entradas) => {
+                    entradas.forEach(entrada => {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.add('visivel');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.animar-scroll').forEach(el => {
+                    observador.observe(el);
+                });
+            };
+            
+            // Função para header que muda com a rolagem
+            const iniciarCabecalhoRolagem = () => {
+                const cabecalho = document.querySelector('.cabecalho');
+                window.addEventListener('scroll', () => {
+                    cabecalho.classList.toggle('rolagem', window.scrollY > 50);
+                });
+            };
+
+            // Função para o simulador de chat interativo
+            const iniciarSimuladorChat = () => {
+                const form = document.getElementById('form-simulador');
+                const input = document.getElementById('simulador-input');
+                const areaMensagens = document.getElementById('area-mensagens');
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const textoUsuario = input.value.trim();
+                    if (textoUsuario === '') return;
+                    adicionarMensagem(textoUsuario, 'usuario');
+                    input.value = '';
+                    setTimeout(() => responderIA(textoUsuario), 1200);
+                });
+
+                const adicionarMensagem = (texto, tipo) => {
+                    const div = document.createElement('div');
+                    div.classList.add('mensagem', tipo);
+                    div.textContent = texto;
+                    areaMensagens.appendChild(div);
+                    areaMensagens.scrollTop = areaMensagens.scrollHeight;
+                };
+
+                const responderIA = (texto) => {
+                    let resposta = "Não entendi. Tente dizer um gasto, como 'R$20 no lanche'.";
+                    const matchGasto = texto.match(/gastei\s+r\$?\s*(\d+[\.,]?\d*)/i) || texto.match(/r\$?\s*(\d+[\.,]?\d*)/);
+                    if (matchGasto) {
+                        const valor = matchGasto[matchGasto.length - 1].replace(',', '.');
+                        resposta = `Anotado! 📝 Gasto de R$${valor} registrado.`;
+                    } else if (texto.toLowerCase().includes('obrigado')) {
+                        resposta = "De nada! 😊 Se tiver mais algum gasto, é só me dizer.";
+                    }
+                    adicionarMensagem(resposta, 'ia');
+                };
+            };
+            
+            // Função para o FAQ Acordeão
+            const iniciarFaq = () => {
+                document.querySelectorAll('.faq-pergunta').forEach(pergunta => {
+                    pergunta.addEventListener('click', () => {
+                        const item = pergunta.parentElement;
+                        const resposta = item.querySelector('.faq-resposta');
+                        const estaAtivo = item.classList.contains('ativo');
+                        item.classList.toggle('ativo');
+                        resposta.style.maxHeight = estaAtivo ? null : resposta.scrollHeight + "px";
+                    });
+                });
+            };
+
+            // Inicializar todas as funções
+            iniciarAnimacaoScroll();
+            iniciarCabecalhoRolagem();
+            iniciarSimuladorChat();
+            iniciarFaq();
+        });
+    </script>
+</body>
+</html>
